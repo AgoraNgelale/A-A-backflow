@@ -190,3 +190,28 @@ dialog::backdrop{background:#102d25ad;backdrop-filter:blur(7px);animation:fade-i
   .questions details[open] p{animation:none}
  }
 }
+
+/* Customer feedback — source-attributed featured review and separately labeled themes. */
+.reviews{background:#edf1e8;border-block:1px solid #d8e1d5}
+.reviews .section-head{align-items:flex-end}
+.review-link{white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.review-link span{font-size:19px}
+.review-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:stretch}
+.review-feature{margin:0;padding:clamp(25px,4vw,48px);background:linear-gradient(140deg,#214d43,#142e2c);color:#fffdf7;border:1px solid #315b50;border-radius:var(--radius);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 18px 45px #173c3814}
+.review-mark{font-family:Georgia,serif;font-size:92px;height:57px;line-height:1;color:var(--copper)}
+.review-feature blockquote{margin:12px 0 30px;font-size:clamp(27px,3.2vw,40px);line-height:1.28;font-weight:650;letter-spacing:-.035em;max-width:600px}
+.review-feature figcaption{display:flex;align-items:center;gap:12px;margin-top:auto}
+.review-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#bedfc9;color:#173c38;font-weight:800;font-size:13px}
+.review-feature figcaption strong,.review-feature figcaption small{display:block}
+.review-feature figcaption small{color:#c4d8ce;margin-top:4px;font-size:12px}
+.review-source{font-size:13px;color:#f0c68f;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
+.review-themes{display:flex;flex-direction:column;gap:14px}
+.review-theme{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;align-items:flex-start;gap:17px;flex:1}
+.review-icon{flex:0 0 40px;height:40px;border-radius:12px;background:#dceee6;display:grid;place-items:center;font-size:20px;color:#176658;font-weight:700}
+.review-theme h3{font-size:21px;margin:0 0 8px}
+.review-theme p{font-size:15px}
+.review-note,.review-disclosure{font-size:13px;line-height:1.6;color:#52635b}
+.review-note{padding:0 5px}
+.review-disclosure{margin-top:21px;max-width:860px}
+@media(min-width:1101px) and (max-width:1350px){.nav{gap:19px}.nav nav{gap:16px}.nav-cta{gap:12px}}
+@media(max-width:760px){.reviews .section-head{align-items:flex-start}.review-grid{grid-template-columns:1fr;gap:16px}.review-theme{padding:20px}.review-link{white-space:normal}.review-feature blockquote{margin-bottom:24px}}
