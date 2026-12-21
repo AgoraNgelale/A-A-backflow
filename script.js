@@ -49,24 +49,25 @@ if('IntersectionObserver' in window&&!reducedMotion.matches){
  const items=[];
  revealGroups.forEach(([selector,interval,direction])=>document.querySelectorAll(selector).forEach((item,index)=>{
    item.dataset.reveal=direction;
-   item.style.setProperty('--delay',Math.min(index*Number(interval),280)+'ms');
+   item.style.setProperty('--delay',Math.min(index*Number(interval)*.35,95)+'ms');
    items.push(item);
  }));
  const io=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){entry.target.classList.add('revealed');io.unobserve(entry.target);}
   });
- },{threshold:0.055,rootMargin:'0px 0px -18px 0px'});
+ },{threshold:0,rootMargin:'0px 0px 140px 0px'});
+ // Batch geometry reads before DOM writes; reveal the visible area immediately.
+ const ready=items.map(item=>item.getBoundingClientRect().top<window.innerHeight+140);
+ items.forEach((item,index)=>{if(ready[index])item.classList.add('revealed');else io.observe(item)});
  document.documentElement.classList.add('motion-ready');
- items.forEach(item=>{
-  if(item.getBoundingClientRect().top<window.innerHeight-18){item.classList.add('revealed')}else{io.observe(item)}
- });
  reducedMotion.addEventListener?.('change',e=>{
   if(e.matches){io.disconnect();document.documentElement.classList.remove('motion-ready');items.forEach(item=>item.classList.add('revealed'))}
  });
 }
 const stickyHeader=document.querySelector('.header');
-const updateHeader=()=>stickyHeader.classList.toggle('scrolled',window.scrollY>30);
+let headerScrolled;
+const updateHeader=()=>{const next=window.scrollY>30;if(next!==headerScrolled){headerScrolled=next;stickyHeader.classList.toggle('scrolled',next)}};
 updateHeader();
 window.addEventListener('scroll',updateHeader,{passive:true});
 /* Active anchor state reflects the section currently under the sticky nav. */
